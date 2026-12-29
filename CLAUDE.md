@@ -11,12 +11,12 @@
 
 ## 파일 위치
 
-기준 폴더는 `/mnt/project-files/`다.
+기준 폴더는 GitHub 저장소에서는 저장소 루트, Claude 프로젝트에서는 `/mnt/project-files/`다. 두 곳의 폴더 구조는 같다.
 
 | 경로 | 내용 |
 |---|---|
 | `aml-education/실제소유자_확인_업무자료.md` | 내용 정리본. **내용 작업은 이 파일부터 읽는다.** ⭐는 사용자가 원본에 표시한 부분 |
-| `TPAC*.pdf` | 원본 교재(662쪽). 관련 부분은 책 387~401쪽, PDF로는 397~411쪽 |
+| `TPAC*.pdf` | 원본 교재(662쪽). 저장소에는 없고 Claude 프로젝트에만 있다. 관련 부분은 책 387~401쪽, PDF로는 397~411쪽 |
 | `aml-education/*.pptx` | 결과물. 워터폴은 버전 번호가 가장 높은 파일이 최신 |
 | `aml-education/ppt-source/` | 제작 코드: 바로 아래는 8쪽 팜플릿, `one-page/`는 1장 표, `waterfall/`은 워터폴 |
 | `jbbank-mascot/` | 마스코트 이미지(투명 PNG) 3개 |
@@ -46,7 +46,8 @@ pptxgenjs로 만들고, Claude의 pptx 스킬 스크립트(`/mnt/skills/public/p
 `r.sh`에는 예전 작업 폴더(`/tmp/deck`) 경로가 들어 있으므로 아래 순서로 직접 실행한다.
 
 ```bash
-D=/mnt/project-files; S=/mnt/skills/public/pptx/scripts
+D=/mnt/project-files   # 저장소에서는 저장소 루트의 절대 경로
+S=/mnt/skills/public/pptx/scripts
 mkdir -p /tmp/aml && cd /tmp/aml
 cp $D/aml-education/ppt-source/waterfall/build_v0.6.js build.js   # 최신 버전으로 바꾼다
 cp $D/aml-education/ppt-source/waterfall/lang.py .
@@ -70,5 +71,5 @@ pdftoppm -jpeg -r 110 deck.pdf s                                 # 모든 쪽을
 
 ## 주의
 
-- 교재 PDF, 정리본, 마스코트 이미지는 사용자가 요청하지 않으면 공개 저장소나 외부에 올리지 않는다.
+- 교재 PDF는 시중에 판매되는 저작물이므로 공개 저장소나 외부에 올리지 않는다.
 - 마스코트가 들어간 자료를 배포하려면 은행 담당 부서의 사용 승인이 필요하다.
